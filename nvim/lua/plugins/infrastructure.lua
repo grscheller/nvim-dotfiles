@@ -247,22 +247,36 @@ return {
       lazy = false,
       build = ':TSUpdate',
       config = function()
-         -- Make sure parsers are up-to-date
-         require('nvim-treesitter').install(
-            require('config.treesitter').ensure_installed
-         )
+         local ts = require('nvim-treesitter')
+
+         -- Install any missing parsers (does not update existing ones)
+         ts.install(require('config.treesitter').ensure_installed)
+
+         -- Rebuild any parsers left stale by an interrupted :TSUpdate
+         ts.update()
 
          -- Enable treesitter features per-buffer
          vim.api.nvim_create_autocmd('FileType', {
             group = vim.api.nvim_create_augroup('_treesitter', {}),
             callback = function(args)
-               if pcall(vim.treesitter.start, args.buf) then
-                  vim.wo[0][0].foldmethod = 'expr'
-                  vim.wo[0][0].foldexpr =
-                  'v:lua.vim.treesitter.foldexpr()'
-                  vim.bo[args.buf].indentexpr =
-                  "v:lua.require('nvim-treesitter').indentexpr()"
+               local lang = vim.treesitter.language.get_lang(args.match)
+               if not lang or not vim.treesitter.language.add(lang) then
+                  return -- no parser for this filetype
                end
+
+               local ok, err = pcall(vim.treesitter.start, args.buf, lang)
+               if not ok then
+                  vim.notify(
+                     ('Treesitter (%s): %s'):format(lang, err),
+                     vim.log.levels.WARN
+                  )
+                  return
+               end
+
+               vim.wo[0][0].foldmethod = 'expr'
+               vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+               vim.bo[args.buf].indentexpr =
+                  "v:lua.require('nvim-treesitter').indentexpr()"
             end,
          })
       end,

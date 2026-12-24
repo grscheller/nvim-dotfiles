@@ -75,6 +75,7 @@ Polkit
 polkit
 popup
 popups
+positionally
 postfix
 pre
 prepended
@@ -130,6 +131,7 @@ spellfile
 stateful
 storability
 storable
+subpackages
 substring
 substrings
 TBD
@@ -269,6 +271,7 @@ Simrat
 Smalltalk
 Stroustrup
 swisscows
+Sylow
 Theo
 uBlock
 UCHealth
@@ -607,13 +610,17 @@ abelian
 combinatorics
 contra
 contravariant
+coset
+cosets
 covariant
+equalities
 homeomorphic
 homeomorphism
 homeomorphisms
 homoomorphic
 homoomorphism
 homoomorphisms
+idempotence
 isomorphic
 isomorphism
 isomorphisms
@@ -969,11 +976,14 @@ python3
 Python3
 pythonic
 PYTHONPATH
+radd
+rmul
 RecursionError
 repr
 resulttype
 rtype
 RunTimeError
+setdefault
 setstate
 Setuptools
 Stackage
